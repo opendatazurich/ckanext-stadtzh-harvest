@@ -8,8 +8,8 @@ pip install -U requests[security]
 
 # Install ckanext dependencies
 pip install -e git+https://github.com/ckan/ckanext-xloader.git#egg=ckanext-xloader
-pip install -e git+https://github.com/opendatazurich/ckanext-stadtzh-theme.git#egg=ckanext-stadtzh-theme
-pip install -r https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-theme/main/pip-requirements.txt
+pip install -e git+https://github.com/opendatazurich/ckanext-stadtzh-theme.git@feat/upgrade-to-ckan-2.12#egg=ckanext-stadtzh-theme
+pip install -r https://raw.githubusercontent.com/opendatazurich/ckanext-stadtzh-theme/feat/upgrade-to-ckan-2.12/pip-requirements.txt
 pip install -e git+https://github.com/ckan/ckanext-dcat.git#egg=ckanext-dcat
 pip install -r https://raw.githubusercontent.com/ckan/ckanext-dcat/master/requirements.txt
 pip install -e git+https://github.com/ckan/ckanext-harvest.git#egg=ckanext-harvest
