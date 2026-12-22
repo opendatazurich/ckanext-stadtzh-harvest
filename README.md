@@ -10,6 +10,7 @@ Each folder in a dropzone is considered a dataset.
 ## Content
 
 * [Configuration](#configuration)
+* [Solr](#solr)
 * [Metadata](#metadata)
 	* [meta.xml](#metaxml)
 	* [link.xml](#linkxml)
@@ -61,6 +62,16 @@ E.g. if a harvester imports a dataset "velowege", it will be imported as "velowe
 ### `delete_missing_datasets`
 
 Boolean flag (true/false) to determine if this harvester should delete existing datasets that are no longer included in the harvest-source. 
+
+## Solr
+
+This repository is the source of truth for the Solr schema and config used by the Zurich CKAN site and by this extension's CI. The files are in [`solr/`](solr/):
+
+* `schema.xml`
+* `solrconfig.xml`
+* `german_dictionary.txt`, a one-word stub used by the tests
+
+The full German dictionary used by the running site stays in the Docker repository at `solr/german_dictionary.txt`.
 
 ## Metadata
 Each dataset consists of a folder containing a `meta.xml` (required!) and an arbitrary number of resources.
