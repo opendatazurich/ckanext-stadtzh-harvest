@@ -19,6 +19,7 @@ from ckan.lib.helpers import json
 from ckan.lib.munge import munge_tag, munge_title_to_name
 from ckan.logic import NotFound, get_action
 from ckan.model import Session
+from sqlalchemy import text
 from werkzeug.datastructures import FileStorage as FlaskFileStorage
 
 from ckanext.harvest.harvesters import HarvesterBase
@@ -529,7 +530,9 @@ class StadtzhHarvester(HarvesterBase):
         # Defer constraints and flush so the dataset can be indexed with
         # the harvest object id (on the after_show hook from the harvester
         # plugin)
-        model.Session.execute("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        model.Session.execute(
+            text("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        )
         model.Session.flush()
 
         try:
@@ -573,7 +576,9 @@ class StadtzhHarvester(HarvesterBase):
         # Defer constraints and flush so the dataset can be indexed with
         # the harvest object id (on the after_show hook from the harvester
         # plugin)
-        model.Session.execute("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        model.Session.execute(
+            text("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        )
         model.Session.flush()
 
         # only update pkg if this harvester allows it
