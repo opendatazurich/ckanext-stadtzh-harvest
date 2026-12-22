@@ -8,7 +8,8 @@ platforms:
 categories:
   - data-collection
 organisation:
-  uri: https://data.stadt-zuerich.ch
+  uri: https://ld.admin.ch/municipality/261
+  name: Stadt Zürich
 usedBy:
   - Statistik Stadt Zürich (SSZ)
 developmentStatus: stable
