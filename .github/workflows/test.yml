@@ -19,7 +19,7 @@ jobs:
     needs: lint
     strategy:
       matrix:
-        ckan-version: ["2.11"]
+        ckan-version: ["2.12"]
       fail-fast: false
 
     name: CKAN ${{ matrix.ckan-version }}
@@ -35,7 +35,7 @@ jobs:
           - 5432:5432
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
       redis:
-        image: redis:3
+        image: redis:7
     env:
       WORKDIR: /__w/ckanext-stadtzh-harvest/ckanext-stadtzh-harvest
       SOLR_CONFIG_CKAN_DIR: /opt/solr/server/solr/configsets/ckan/conf
